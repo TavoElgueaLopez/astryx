@@ -65,18 +65,11 @@ export const calendarStyles = stylex.create({
     borderWidth: 0,
   },
   /**
-   * Wrapper for the month nav chevrons. In RTL the flex header already
-   * swaps the buttons' visual sides; the glyphs must mirror with them so
-   * "Previous month" points outward (visually right) instead of inward.
-   * Keyed on the dir attribute (dir="rtl"), same as MobileNav's drawer
-   * transform — bare CSS `direction: rtl` alone won't trigger it.
+   * Wrapper for the month nav chevrons. RTL mirroring is handled by
+   * swapping the icon name in Calendar.tsx, not by a CSS transform here.
    */
   navIcon: {
     display: 'inline-flex',
-    transform: {
-      default: null,
-      ':is([dir="rtl"] *)': 'scaleX(-1)',
-    },
   },
 });
 

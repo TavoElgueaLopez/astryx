@@ -35,7 +35,7 @@ import {useIsomorphicLayoutEffect} from '../hooks/useIsomorphicLayoutEffect';
 import {mergeProps, mergeRefs} from '../utils';
 import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
-import {useTranslator} from '../i18n';
+import {useTranslator, useDirection} from '../i18n';
 
 /**
  * Media type for lightbox items.
@@ -284,6 +284,7 @@ export function Lightbox({
   ...props
 }: LightboxProps) {
   const t = useTranslator();
+  const direction = useDirection();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
   const triggerElementRef = useRef<Element | null>(null);
@@ -532,7 +533,13 @@ export function Lightbox({
         {isGallery && (
           <div {...stylex.props(styles.navButton, styles.navPrev)}>
             <IconButton
-              icon={<Icon icon="chevronLeft" size="sm" color="inherit" />}
+              icon={
+                <Icon
+                  icon={direction === 'rtl' ? 'chevronRight' : 'chevronLeft'}
+                  size="sm"
+                  color="inherit"
+                />
+              }
               label={t('@astryx.lightbox.previous')}
               variant="ghost"
               isDisabled={!canPrev}
@@ -587,7 +594,13 @@ export function Lightbox({
         {isGallery && (
           <div {...stylex.props(styles.navButton, styles.navNext)}>
             <IconButton
-              icon={<Icon icon="chevronRight" size="sm" color="inherit" />}
+              icon={
+                <Icon
+                  icon={direction === 'rtl' ? 'chevronLeft' : 'chevronRight'}
+                  size="sm"
+                  color="inherit"
+                />
+              }
               label={t('@astryx.lightbox.next')}
               variant="ghost"
               isDisabled={!canNext}

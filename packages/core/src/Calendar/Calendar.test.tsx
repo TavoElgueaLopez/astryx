@@ -844,12 +844,11 @@ describe('Calendar', () => {
   // ─── RTL (#3388) ─────────────────────────────────────────────
 
   describe('RTL month navigation', () => {
-    // jsdom does not apply compiled StyleX CSS, so the scaleX(-1) mirror
-    // itself is only observable in a browser (see the dir="rtl" Storybook
-    // story). These tests pin the structure the fix depends on: both nav
-    // chevrons render inside the navIcon wrapper that carries the
-    // ':is([dir="rtl"] *)' conditional transform.
-    it('wraps both nav chevrons in the RTL-mirroring navIcon wrapper', () => {
+    // RTL mirroring is done by swapping the chevron icon name (see Calendar.tsx),
+    // not by a CSS transform. These tests pin the structure the swap relies on:
+    // both nav chevrons render inside the navIcon wrapper, and navigation
+    // semantics stay identical under dir="rtl".
+    it('wraps both nav chevrons in the navIcon wrapper', () => {
       render(<Calendar focusDate="2026-01-01" />);
 
       const {className: navIconClass} = stylex.props(calendarStyles.navIcon);
@@ -884,7 +883,6 @@ describe('Calendar', () => {
       expect(screen.getByText('February 2026')).toBeInTheDocument();
     });
   });
-
 
   // ─── Day-cell marker theming (#4286) ─────────────────────────
   describe('day-cell marker theme state', () => {

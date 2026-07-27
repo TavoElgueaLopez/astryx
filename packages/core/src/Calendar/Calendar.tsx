@@ -85,7 +85,7 @@ import type {
 } from '../utils/dateTypes';
 import {normalizeDayOfWeek} from '../utils/dateTypes';
 import {themeProps} from '../utils/themeProps';
-import {useTranslator} from '../i18n';
+import {useTranslator, useDirection} from '../i18n';
 
 /** Imperative handle for Calendar handleRef */
 
@@ -200,6 +200,7 @@ export type CalendarProps = CalendarSingleProps | CalendarRangeProps;
  */
 export function Calendar({ref, ...props}: CalendarProps) {
   const t = useTranslator();
+  const direction = useDirection();
   const {
     handleRef,
     mode = 'single',
@@ -463,7 +464,11 @@ export function Calendar({ref, ...props}: CalendarProps) {
             // caller classNames, so the RTL mirror must live on its own
             // element.
             <span {...stylex.props(calendarStyles.navIcon)}>
-              <Icon icon="chevronLeft" size="sm" color="inherit" />
+              <Icon
+                icon={direction === 'rtl' ? 'chevronRight' : 'chevronLeft'}
+                size="sm"
+                color="inherit"
+              />
             </span>
           }
           onClick={() => navigateMonth(-1)}
@@ -484,7 +489,11 @@ export function Calendar({ref, ...props}: CalendarProps) {
           variant="ghost"
           icon={
             <span {...stylex.props(calendarStyles.navIcon)}>
-              <Icon icon="chevronRight" size="sm" color="inherit" />
+              <Icon
+                icon={direction === 'rtl' ? 'chevronLeft' : 'chevronRight'}
+                size="sm"
+                color="inherit"
+              />
             </span>
           }
           onClick={() => navigateMonth(1)}

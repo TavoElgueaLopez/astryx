@@ -21,7 +21,7 @@ import {
 } from '../../../theme/tokens.stylex';
 import {Icon} from '../../../Icon';
 import type {TablePlugin} from '../../types';
-import {useTranslator} from '../../../i18n';
+import {useTranslator, useDirection} from '../../../i18n';
 
 // A synthetic group-header row injected into the flattened data. Real rows
 // never carry this marker.
@@ -207,6 +207,7 @@ export function useTableGroupedRows<T extends Record<string, unknown>>(
   config: UseTableGroupedRowsConfig<T>,
 ): UseTableGroupedRowsResult<T> {
   const t = useTranslator();
+  const direction = useDirection();
   const {
     data,
     groupBy,
@@ -338,7 +339,12 @@ export function useTableGroupedRows<T extends Record<string, unknown>>(
                       styles.chevronIcon,
                       !collapsed && styles.chevronExpanded,
                     )}>
-                    <Icon icon="chevronRight" size="xsm" />
+                    <Icon
+                      icon={
+                        direction === 'rtl' ? 'chevronLeft' : 'chevronRight'
+                      }
+                      size="xsm"
+                    />
                   </span>
                 </button>
                 {content}
@@ -348,7 +354,7 @@ export function useTableGroupedRows<T extends Record<string, unknown>>(
         };
       },
     }),
-    [collapsedGroups, onToggleGroup, renderGroupHeader, t],
+    [collapsedGroups, onToggleGroup, renderGroupHeader, t, direction],
   );
 
   return {plugin, data: flattened, idKey};

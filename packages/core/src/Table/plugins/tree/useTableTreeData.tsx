@@ -49,7 +49,7 @@ import type {
   BodyRowRenderProps,
   HeaderCellRenderProps,
 } from '../../types';
-import {useTranslator} from '../../../i18n';
+import {useTranslator, useDirection} from '../../../i18n';
 
 // =============================================================================
 // Types
@@ -285,6 +285,7 @@ function TreeExpander({
   onToggle: () => void;
 }) {
   const t = useTranslator();
+  const direction = useDirection();
   return (
     <button
       type="button"
@@ -304,7 +305,10 @@ function TreeExpander({
           treeStyles.chevron,
           isExpanded && treeStyles.chevronExpanded,
         )}>
-        <Icon icon="chevronRight" size="xsm" />
+        <Icon
+          icon={direction === 'rtl' ? 'chevronLeft' : 'chevronRight'}
+          size="xsm"
+        />
       </span>
     </button>
   );
@@ -327,6 +331,7 @@ function TreeExpandAllToggle({
   onCollapseAll: () => void;
 }) {
   const t = useTranslator();
+  const direction = useDirection();
   const allExpanded = isAllExpanded === true;
   return (
     <button
@@ -351,7 +356,10 @@ function TreeExpandAllToggle({
           treeStyles.chevron,
           allExpanded && treeStyles.chevronExpanded,
         )}>
-        <Icon icon="chevronRight" size="xsm" />
+        <Icon
+          icon={direction === 'rtl' ? 'chevronLeft' : 'chevronRight'}
+          size="xsm"
+        />
       </span>
     </button>
   );

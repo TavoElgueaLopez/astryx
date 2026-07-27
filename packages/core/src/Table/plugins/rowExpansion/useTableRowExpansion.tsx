@@ -17,7 +17,7 @@ import * as stylex from '@stylexjs/stylex';
 import {spacingVars, colorVars, radiusVars} from '../../../theme/tokens.stylex';
 import {Icon} from '../../../Icon';
 import {resolveContextActions} from '../../tableContextMenu';
-import {useTranslator} from '../../../i18n';
+import {useTranslator, useDirection} from '../../../i18n';
 import type {
   TablePlugin,
   TableColumn,
@@ -351,6 +351,7 @@ function ExpansionChevron({
   onToggle: () => void;
   ariaLabel: string;
 }) {
+  const direction = useDirection();
   return (
     <button
       type="button"
@@ -366,7 +367,10 @@ function ExpansionChevron({
           expansionStyles.chevronIcon,
           isExpanded && expansionStyles.chevronExpanded,
         )}>
-        <Icon icon="chevronRight" size="xsm" />
+        <Icon
+          icon={direction === 'rtl' ? 'chevronLeft' : 'chevronRight'}
+          size="xsm"
+        />
       </span>
     </button>
   );
@@ -380,6 +384,7 @@ export function useTableRowExpansion<T extends Record<string, unknown>>(
   config: UseTableRowExpansionConfig<T>,
 ): TablePlugin<T> {
   const t = useTranslator();
+  const direction = useDirection();
   const {
     expandedKeys,
     onToggle,
@@ -538,7 +543,10 @@ export function useTableRowExpansion<T extends Record<string, unknown>>(
                     expansionStyles.chevronIcon,
                     allExpanded && expansionStyles.chevronExpanded,
                   )}>
-                  <Icon icon="chevronRight" size="xsm" />
+                  <Icon
+                    icon={direction === 'rtl' ? 'chevronLeft' : 'chevronRight'}
+                    size="xsm"
+                  />
                 </span>
               </button>
             ),
@@ -574,7 +582,13 @@ export function useTableRowExpansion<T extends Record<string, unknown>>(
               label: isExpanded ? 'Collapse row' : 'Expand row',
               icon: (
                 <Icon
-                  icon={isExpanded ? 'chevronDown' : 'chevronRight'}
+                  icon={
+                    isExpanded
+                      ? 'chevronDown'
+                      : direction === 'rtl'
+                        ? 'chevronLeft'
+                        : 'chevronRight'
+                  }
                   size="xsm"
                   aria-hidden
                 />
@@ -618,6 +632,7 @@ export function useTableRowExpansion<T extends Record<string, unknown>>(
       onToggleExpandAll,
       expansionColumn,
       t,
+      direction,
     ],
   );
 }
